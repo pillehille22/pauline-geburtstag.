@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Für Dich ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(120deg, #ff9a9e, #fad0c4);
+      color: #333;
+      text-align: center;
+    }
+    .container {
+      padding: 40px;
+    }
+    h1 {
+      font-size: 2.5em;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      max-width: 500px;
+      margin: 20px auto;
+    }
+    input {
+      padding: 10px;
+      font-size: 1em;
+      margin-top: 10px;
+      width: 80%;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #ff6f91;
+      color: white;
+      font-size: 1em;
+      cursor: pointer;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Alles Gute zum Geburtstag ❤️</h1>
+    <div class="card">
+      <p>Ich habe eine kleine Überraschung für dich vorbereitet… 🎁</p>
+      <p>Aber zuerst musst du ein Rätsel lösen:</p>
+      
+      <p><b>Ich bin ein Ort voller Spaß, Geschwindigkeit und Adrenalin.
+      Man fährt im Kreis, doch langweilig wird es nie. Was bin ich?</b></p>
+
+      <input type="text" id="answer" placeholder="Deine Antwort...">
+      <br>
+      <button onclick="checkAnswer()">Antwort prüfen</button>
+
+      <p id="result" class="hidden"></p>
+      <div id="surprise" class="hidden">
+        <h2>Überraschung 🎉</h2>
+        <p>Du hast es geschafft!</p>
+        <p>Wir gehen zusammen Kart fahren ❤️</p>
+        <p>Ich freue mich riesig auf den Tag mit dir 🥰</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function checkAnswer() {
+      const answer = document.getElementById('answer').value.toLowerCase();
+      const result = document.getElementById('result');
+      const surprise = document.getElementById('surprise');
+
+      if(answer.includes('kart')) {
+        result.classList.remove('hidden');
+        result.innerText = 'Richtig! ❤️';
+        surprise.classList.remove('hidden');
+      } else {
+        result.classList.remove('hidden');
+        result.innerText = 'Hmm… versuch es nochmal 😊';
+      }
+    }
+  </script>
+</body>
+</html>
